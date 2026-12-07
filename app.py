@@ -5,6 +5,8 @@ import requests
 import pytz
 import yaml
 from tools.final_answer import FinalAnswerTool
+from tools.analyze_article import analyze_article
+from tools.compare_coverage import compare_coverage
 
 from Gradio_UI import GradioUI
 
@@ -79,7 +81,13 @@ with open("prompts.yaml", 'r') as stream:
     
 agent = CodeAgent(
     model=model,
-    tools=[final_answer, get_news_articles, get_current_time_in_timezone], ## add your tools here (don't remove final answer)
+    tools=[
+        final_answer,
+        get_news_articles,
+        get_current_time_in_timezone,
+        analyze_article,      # "Deep Read": fetch + clean + structured LLM brief for one article
+        compare_coverage,     # Multi-source consensus / contradiction report for a topic
+    ], ## add your tools here (don't remove final answer)
     max_steps=6,
     verbosity_level=1,
     grammar=None,
